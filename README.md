@@ -82,7 +82,6 @@ This shell script:
 This ignores:
 
 - `out/` generated class files
-- `.codex`
 
 ## How to Run
 

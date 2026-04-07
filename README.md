@@ -1,206 +1,206 @@
-# Simple Event Management System
+# 📌 Event Management System (Java Swing)
 
-A beginner-friendly Java Swing project for managing event records with a desktop GUI.
+## 📖 Introduction
+The **Event Management System** is a desktop-based application developed using **Java Swing** that demonstrates fundamental concepts of software development through a simple and interactive graphical interface.
 
-## Overview
+This project is designed as a **learning-oriented application** that allows users to manage event-related data efficiently. It provides basic functionalities such as adding, updating, deleting, and viewing events, making it an ideal example for understanding **GUI-based application development in Java**.
 
-This project is a small event management application built using only Java.  
-It lets the user add, update, delete, and view events in a table through a simple graphical interface.
+The system focuses on simplicity, clarity, and practical implementation of core programming concepts rather than complex features.
 
-The project was intentionally kept simple so it is easy to understand for beginners learning:
+---
 
-- Java basics
-- object-oriented programming
-- Java Swing GUI development
-- event handling
-- table display using `JTable`
+## 🎯 Objective
+The main objective of this project is to:
 
-## Features
+- Provide a practical understanding of **Java GUI development**
+- Demonstrate the use of **object-oriented programming (OOP) principles**
+- Implement **event-driven programming**
+- Showcase how data can be managed and displayed using **tables (`JTable`)**
+- Build a complete, working desktop application without external dependencies
 
-- Add a new event
-- Update a selected event
-- Delete a selected event
-- View all events in a table
-- Load sample events when the app starts
-- Show the total number of events
-- Basic input validation for empty fields and attendee count
+---
 
-## Event Fields
+## 🧠 Conceptual Foundations
 
-Each event contains:
+### 1. Object-Oriented Programming (OOP)
+- Use of classes and objects to represent real-world entities (Event)
+- Encapsulation of event data within a structured format
 
+### 2. Event-Driven Programming
+- GUI actions (button clicks, table selection) trigger specific operations
+- Implementation using **ActionListeners**
+
+### 3. Graphical User Interface (GUI)
+- Built using **Java Swing components**
+- Layout management for organizing UI elements
+
+### 4. Data Representation
+- Events are stored in memory using collections (like lists)
+- Displayed using **JTable with a table model**
+
+---
+
+## ⚙️ System Overview
+
+The application provides a **user-friendly interface** divided into two main sections:
+
+### 📝 Event Input Form (Left Panel)
+Allows users to input and modify event details such as:
 - Title
 - Date
 - Venue
 - Organizer
-- Type
+- Event Type
 - Number of Attendees
 
-## Technologies Used
+### 📊 Event Display Table (Right Panel)
+- Displays all events in tabular form
+- Enables selection of events for update or deletion
 
-- Java
-- Java Swing
+---
+
+## ✨ Features
+
+- ➕ Add new events
+- ✏️ Update existing events
+- ❌ Delete selected events
+- 📋 View all events in a structured table
+- 🔢 Display total number of events
+- 📥 Auto-load sample data at startup
+- ✅ Basic input validation
+
+---
+
+## 📦 Event Data Model
+
+Each event contains the following attributes:
+
+- **Title** – Name of the event
+- **Date** – Event date (stored as text)
+- **Venue** – Location of the event
+- **Organizer** – Person or organization conducting the event
+- **Type** – Category of event
+- **Attendees** – Number of participants
+
+---
+
+## 🛠️ Technologies Used
+
+- **Java**
+- **Java Swing**
 
 No external libraries or frameworks are used.
 
-## Project Structure
+---
 
-The project is intentionally very small:
+## 📂 Project Structure
 
 ```text
 java_proj/
-├── App.java
-├── run.sh
-├── README.md
-└── .gitignore
+├── App.java        # Main application file (GUI + logic)
+├── run.sh          # Script to compile and run the project
+├── README.md       # Project documentation
+└── .gitignore      # Ignored files and folders
 ```
 
-## Main Files
+---
 
-### `App.java`
+## 🚀 How to Run
 
-This is the complete application source file. It contains:
-
-- the main method
-- the Swing GUI
-- the event form
-- the event table
-- add, update, delete, and clear actions
-- a simple inner `Event` class
-
-### `run.sh`
-
-This shell script:
-
-- compiles `App.java`
-- creates the `out/` folder automatically
-- runs the program
-- clears some Snap/GTK environment variables so Swing works better in VS Code Snap terminals
-
-### `.gitignore`
-
-This ignores:
-
-- `out/` generated class files
-
-## How to Run
-
-### Option 1: Run using the script
-
+### Option 1: Using Script
 ```bash
 chmod +x run.sh
 ./run.sh
 ```
 
-### Option 2: Compile and run manually
+### Option 2: Manual Compilation
 
 ```bash
 javac -d out App.java
 java -cp out App
 ```
 
-## Requirements
+---
 
-- Java JDK 17 or later recommended
-- Linux, Windows, or macOS with a graphical desktop environment
+## 💻 Requirements
 
-You can check Java using:
+* Java JDK 17 or later
+* Any OS with GUI support (Linux / Windows / macOS)
+
+Check Java version:
 
 ```bash
 java -version
 javac -version
 ```
 
-## How the Application Works
+---
+
+## 🔄 Working of the Application
 
 When the application starts:
 
-- a window opens with a simple event management GUI
-- sample events are loaded into the table
-- the total event count is shown at the top
+* A GUI window is displayed
+* Sample events are loaded automatically
+* Event count is shown
 
-The window has two main sections:
+### User Workflow
 
-### Left side: Event form
+1. Enter event details in the form
+2. Click **Add** → Event is stored and displayed
+3. Select an event from table → Form auto-fills
+4. Click **Update** → Modify event
+5. Click **Delete** → Remove event
+6. Click **Clear** → Reset form
 
-The form allows the user to enter:
+---
 
-- title
-- date
-- venue
-- organizer
-- event type
-- attendee count
+## ✅ Validation Mechanism
 
-Buttons:
+The system ensures correctness by:
 
-- `Add` adds a new event
-- `Update` updates the currently selected event
-- `Clear` clears the form fields
+* Preventing empty fields
+* Ensuring attendees is numeric
+* Disallowing negative values
+* Requiring selection before update/delete
 
-### Right side: Event table
+---
 
-The table shows all stored events.
+## 📉 Limitations
 
-When the user clicks a row:
+* No data persistence (data lost after closing app)
+* Dates stored as plain text
+* No database integration
+* No login/authentication
+* No search or filtering
 
-- the selected event data fills the form
-- the user can edit it and press `Update`
+---
 
-The `Delete` button removes the selected event.
+## 🔮 Future Enhancements
 
-## Validation Included
+* 💾 Database integration (MySQL)
+* 📅 Date picker support
+* 🔍 Search and filter functionality
+* 📤 Export to CSV/Excel
+* 🧩 Modular class design
+* 🔐 Authentication system
+* 🎨 Improved UI
 
-The program checks:
+---
 
-- all fields must be filled
-- attendees must be a number
-- attendees cannot be negative
-- a row must be selected before update or delete
+## 🎓 Learning Outcomes
 
-## Sample Data
+This project helps in understanding:
 
-The app starts with a few sample events such as:
+* Java fundamentals
+* Object-oriented programming
+* Swing GUI development
+* Event handling
+* Table handling (`JTable`)
+* Form validation
 
-- Tech Conference
-- Java Workshop
-- Music Party
+---
 
-These are hardcoded inside the program to make testing easier.
+## 👨‍💻 Author
 
-## Current Limitations
-
-This is a beginner project, so it keeps things simple:
-
-- data is stored only in memory
-- events are lost after closing the application
-- dates are stored as plain text
-- there is no database
-- there is no login system
-- there is no search or filter feature
-
-## Possible Future Improvements
-
-- save data to a file
-- use a database like MySQL
-- add date picker support
-- add search and filter options
-- improve form layout
-- add separate Java classes for better structure
-- export events to CSV
-
-## Learning Value
-
-This project is useful for practicing:
-
-- classes and objects
-- arrays or lists
-- Swing components
-- action listeners
-- layout managers
-- table models
-- form validation
-
-## Author
-
-GitHub: `AliveCore729`
+GitHub: **AliveCore729**
